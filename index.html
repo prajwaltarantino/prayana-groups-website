@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@300;400;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/style.css">
+
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-surface-variant": "#4d4635",
+              "tertiary-container": "#97b0ff",
+              "tertiary-fixed": "#dbe1ff",
+              "on-background": "#1a1c1c",
+              "surface-container-low": "#f3f3f3",
+              "on-primary-fixed-variant": "#574500",
+              "primary-fixed": "#ffe088",
+              "tertiary-fixed-dim": "#b4c5ff",
+              "on-secondary-fixed": "#1c1b1b",
+              "on-tertiary-fixed-variant": "#27438a",
+              "secondary-container": "#e2dfde",
+              "error-container": "#ffdad6",
+              "on-tertiary": "#ffffff",
+              "primary-container": "#d4af37",
+              "primary": "#735c00",
+              "primary-fixed-dim": "#e9c349",
+              "on-error-container": "#93000a",
+              "surface-dim": "#dadada",
+              "on-tertiary-fixed": "#00174b",
+              "on-secondary": "#ffffff",
+              "inverse-surface": "#2f3131",
+              "on-surface": "#1a1c1c",
+              "surface-container-lowest": "#ffffff",
+              "surface-container": "#eeeeee",
+              "on-tertiary-container": "#254188",
+              "outline-variant": "#d0c5af",
+              "tertiary": "#415ba4",
+              "on-primary-fixed": "#241a00",
+              "on-primary-container": "#554300",
+              "background": "#f9f9f9",
+              "surface-container-high": "#e8e8e8",
+              "surface-tint": "#735c00",
+              "surface-container-highest": "#e2e2e2",
+              "surface-bright": "#f9f9f9",
+              "on-secondary-container": "#636262",
+              "secondary-fixed": "#e5e2e1",
+              "inverse-on-surface": "#f1f1f1",
+              "surface-variant": "#e2e2e2",
+              "on-primary": "#ffffff",
+              "surface": "#f9f9f9",
+              "inverse-primary": "#e9c349",
+              "outline": "#7f7663",
+              "secondary": "#5f5e5e",
+              "secondary-fixed-dim": "#c8c6c5",
+              "error": "#ba1a1a",
+              "on-secondary-fixed-variant": "#474746",
+              "on-error": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+<!-- Top Navigation Bar -->
+
+<header class="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-xl shadow-sm">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between relative">
+
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center shrink-0">
+            <img
+                src="assets/images/prayana-groups-logo.png"
+                alt="Prayana Groups"
+                class="h-16 w-auto object-contain"
+            >
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-10">
+            <a href="index.html" class="text-[#8B6B00] font-semibold">Home</a>
+            <a href="services.html" class="text-gray-700 hover:text-[#8B6B00]">Services</a>
+            <a href="properties.html" class="text-gray-700 hover:text-[#8B6B00]">Properties</a>
+            <a href="about.html" class="text-gray-700 hover:text-[#8B6B00]">About</a>
+            <a href="contact.html" class="text-gray-700 hover:text-[#8B6B00]">Contact</a>
+        </nav>
+
+        <!-- Desktop Enquire Button -->
+        <a href="contact.html"
+           class="hidden md:inline-flex bg-gradient-to-r from-[#8B6B00] to-[#C5A12B] text-white px-8 py-3 rounded-full font-semibold shadow-md">
+            Enquire Now
+        </a>
+
+        <!-- Mobile Hamburger Button -->
+        <button
+            id="mobileMenuButton"
+            class="md:hidden flex flex-col justify-center items-center gap-1.5 w-11 h-11 rounded-lg"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+            type="button"
+        >
+            <span class="block w-7 h-0.5 bg-[#8B6B00]"></span>
+            <span class="block w-7 h-0.5 bg-[#8B6B00]"></span>
+            <span class="block w-7 h-0.5 bg-[#8B6B00]"></span>
+        </button>
+
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu"
+         class="hidden md:hidden bg-white border-t border-gray-200 shadow-xl">
+
+        <nav class="flex flex-col px-6 py-5 gap-5">
+
+            <a href="index.html" class="text-[#8B6B00] font-semibold">Home</a>
+            <a href="services.html" class="text-gray-700">Services</a>
+            <a href="properties.html" class="text-gray-700">Properties</a>
+            <a href="about.html" class="text-gray-700">About</a>
+            <a href="contact.html" class="text-gray-700">Contact</a>
+
+            <a href="contact.html"
+               class="bg-gradient-to-r from-[#8B6B00] to-[#C5A12B] text-white text-center px-6 py-3 rounded-full font-semibold shadow-md">
+                Enquire Now
+            </a>
+
+        </nav>
+    </div>
+</header>
+
+
+<!-- Hero Section -->
+<section class="relative min-h-screen lg:h-screen lg:min-h-[800px] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Cinematic Bangalore Luxury Villa" class="w-full h-full object-cover" data-alt="Modern luxury architectural villa with pool in Bangalore at dusk" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDn4kpTSF01R-ccnBY4ksFxOaylQJ7gjjw_R_ZR2ZtieDROPd_0E9r9QFQffdCZwd-kZbltdaL-fvH9MCGnmEHQSIiQoNZQDYN9fnmsQtYkAYGkrDhMzwxBIcWuThZJ9avLEFwa1Tzs3RWVLOsMDgMQ4ZormWnkKCIC94C0EKP1DMc_eVvKjCV1ivv5RhUa0259tWZOuAyT_gl6R-8_HyVhc_JcqJxZp19AC6HsSLHWc7Tq_j2Xo2bZqGEihRjpB-ZRX9uTscmIRvdm"/>
+<div class="absolute inset-0 bg-gradient-to-r from-on-background/80 via-on-background/40 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-8 w-full">
+<div class="max-w-3xl">
+<span class="inline-block label-md text-primary-fixed uppercase tracking-[0.2em] mb-6 font-semibold">Realty&nbsp; • &nbsp;Infra&nbsp; • &nbsp;Stories</span>
+<h1 class="font-headline text-4xl sm:text-5xl lg:text-7xl text-white leading-[1.05] mb-8 tracking-tight">
+    Building <span class="italic font-light">Possibilities.</span><br>
+    Creating <span class="italic font-light">Stories.</span>
+</h1>
+<p class="text-lg lg:text-xl text-zinc-300 mb-12 max-w-2xl leading-relaxed font-light">
+    Prayana Groups brings together real estate, construction, and wedding films &amp; events. Three distinct businesses, united by one vision: creating lasting value, meaningful experiences, and places where life unfolds.
+</p>
+
+<div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
+    <a
+        href="services.html"
+        class="bg-gradient-to-r from-[#8B6B00] via-[#C5A12B] to-[#8B6B00] text-white w-full sm:w-auto px-10 py-4 rounded-full font-bold flex items-center justify-center gap-2 shadow-lg shadow-yellow-900/20 hover:brightness-110 hover:scale-105 transition-all duration-300"
+    >
+        Explore Our Businesses
+        <span class="material-symbols-outlined text-xl">arrow_right_alt</span>
+    </a>
+
+    <a href="about.html"
+       class="bg-white/10 backdrop-blur-md border border-white/20 text-white px-10 py-4 rounded-full font-bold hover:bg-white/20 transition-all flex items-center justify-center">
+        Our Story
+    </a>
+</div></div>
+
+</div>
+</div>
+</div>
+</section>
+<div class="hidden lg:block">
+<!-- =========================
+     OUR JOURNEY
+========================== -->
+
+<section class="py-20 lg:py-40 bg-background overflow-hidden">
+
+    <div class="max-w-7xl mx-auto px-8">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-center">
+
+            <!-- LEFT CONTENT -->
+
+            <div class="lg:col-span-5 text-center lg:text-left">
+
+                <span class="uppercase tracking-[0.35em] text-primary text-xs font-semibold">
+                    OUR JOURNEY
+                </span>
+
+                <h2 class="font-headline text-4xl lg:text-6xl leading-tight mt-6 mb-10">
+                    From Land
+                    <span class="italic text-primary">
+                        to Legacy.
+                    </span>
+                </h2>
+
+                <!-- Dynamic Content -->
+
+                <div id="journeyContent">
+
+                    <span id="journeyStage"
+class="uppercase tracking-[0.25em] text-primary text-sm font-semibold">
+    DISCOVER
+</span>
+
+                    <h3 id="journeyTitle"class="font-headline text-3xl lg:text-4xl mt-5 mb-6">
+                        Discover Opportunities
+                    </h3>
+
+                    <p id="journeyDescription"
+                       class="text-secondary text-lg leading-9 max-w-lg">
+
+                        Every remarkable project begins with discovering the
+                        right opportunity. We identify high-potential land
+                        backed by legal clarity, strategic location and
+                        long-term value.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT SIDE -->
+
+            <div class="lg:col-span-7">
+
+                <div class="journey">
+
+                    <!-- Discover -->
+
+                    <div class="journey-item active"
+                        data-title="Discover Opportunities"
+                        data-description="Every remarkable project begins with discovering the right opportunity. We identify high-potential land backed by legal clarity, strategic location and long-term value.">
+
+                        <div class="journey-dot"></div>
+
+                        <h4>Discover</h4>
+
+                    </div>
+
+                    <div class="journey-line">
+                        <div class="journey-fill"></div>
+                    </div>
+
+                    <!-- Develop -->
+
+                    <div class="journey-item"
+                        data-title="Develop Communities"
+                        data-description="Thoughtful planning, infrastructure development and regulatory approvals transform raw land into vibrant communities.">
+
+                        <div class="journey-dot"></div>
+
+                        <h4>Develop</h4>
+
+                    </div>
+
+                    <div class="journey-line">
+                        <div class="journey-fill"></div>
+                    </div>
+
+                    <!-- Build -->
+
+                    <div class="journey-item"
+                        data-title="Build With Precision"
+                        data-description="From concept to completion, every structure is built with craftsmanship, engineering excellence and uncompromising quality.">
+
+                        <div class="journey-dot"></div>
+
+                        <h4>Build</h4>
+
+                    </div>
+
+                    <div class="journey-line">
+                        <div class="journey-fill"></div>
+                    </div>
+
+
+                    <!-- Complete -->
+
+                    <div class="journey-item"
+                        data-title="Complete With Confidence"
+                        data-description="Documentation, legal verification and registration are handled with complete transparency and professionalism.">
+
+                        <div class="journey-dot"></div>
+
+                        <h4>Complete</h4>
+
+                    </div>
+
+                    <div class="journey-line">
+                        <div class="journey-fill"></div>
+                    </div>
+
+                    <!-- Celebrate -->
+
+                    <div class="journey-item finish"
+                        data-title="Celebrate New Beginnings"
+                        data-description="Every journey reaches its destination with Gruha Pravesham — the moment a property becomes a home and a vision becomes reality.">
+
+                        <div class="journey-dot final-dot">
+
+                            <span class="material-symbols-outlined text-sm text-white">
+                                home
+                            </span>
+
+                        </div>
+
+                        <h4>Celebrate</h4>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+</div>
+
+<!-- Premium Mobile Journey -->
+<section class="journey-mobile lg:hidden">
+
+    <div class="journey-mobile-heading">
+        <span>OUR JOURNEY</span>
+        <h2>From Land <em>to Legacy.</em></h2>
+        <p>Every step brings your vision closer to reality.</p>
+    </div>
+
+    <div class="journey-mobile-list">
+
+        <div class="journey-card">
+            <div class="journey-card-top">
+                <span class="journey-number">01</span>
+                <span class="journey-card-label">THE BEGINNING</span>
+            </div>
+            <h3>Discover</h3>
+            <p>Every remarkable project begins with discovering high-potential land opportunities backed by legal clarity and strategic locations.</p>
+        </div>
+
+        <div class="journey-card">
+            <div class="journey-card-top">
+                <span class="journey-number">02</span>
+                <span class="journey-card-label">THE DEVELOPMENT</span>
+            </div>
+            <h3>Develop</h3>
+            <p>Thoughtful planning, infrastructure and approvals transform land into well-developed communities with long-term value.</p>
+        </div>
+
+        <div class="journey-card">
+            <div class="journey-card-top">
+                <span class="journey-number">03</span>
+                <span class="journey-card-label">THE CREATION</span>
+            </div>
+            <h3>Build</h3>
+            <p>From foundations to finishing, we create homes and commercial spaces with precision and craftsmanship.</p>
+        </div>
+
+        <div class="journey-card">
+            <div class="journey-card-top">
+                <span class="journey-number">04</span>
+                <span class="journey-card-label">THE ASSURANCE</span>
+            </div>
+            <h3>Complete</h3>
+            <p>Documentation, legal verification and registration are handled with transparency and professional support.</p>
+        </div>
+
+        <div class="journey-card journey-card-final">
+            <div class="journey-card-top">
+                <span class="journey-number">05</span>
+                <span class="journey-card-label">THE NEW BEGINNING</span>
+            </div>
+            <h3>Celebrate</h3>
+            <p>Every journey reaches its destination with Gruha Pravesham — the moment your dream becomes home.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Why Choose Section -->
+<section class="py-20 lg:py-32 bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-6 lg:px-8">
+<div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+<div class="max-w-2xl">
+<h2 class="font-headline text-4xl md:text-5xl text-on-surface mb-6">Why Choose Prayana Realty</h2>
+<p class="text-secondary leading-relaxed text-lg">Guided by integrity and driven by excellence, we redefine the real estate experience through personalized consultancy and meticulous verification.</p>
+</div>
+<div class="h-[1px] bg-outline-variant/30 flex-grow mx-12 hidden md:block"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="bg-surface-container-lowest p-10 rounded-xl shadow-sm border border-outline-variant/5 hover:shadow-xl transition-shadow group">
+<div class="w-14 h-14 rounded-full bg-primary-container/20 flex items-center justify-center mb-8 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white" data-icon="verified_user">verified_user</span>
+</div>
+<h3 class="font-headline text-xl mb-4">Trust &amp; transparency</h3>
+<p class="text-secondary text-sm leading-relaxed">Absolute clarity in every transaction. We believe honest communication is the foundation of every home.</p>
+</div>
+<div class="bg-surface-container-lowest p-10 rounded-xl shadow-sm border border-outline-variant/5 hover:shadow-xl transition-shadow group">
+<div class="w-14 h-14 rounded-full bg-primary-container/20 flex items-center justify-center mb-8 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white" data-icon="fact_check">fact_check</span>
+</div>
+<h3 class="font-headline text-xl mb-4">Verified properties</h3>
+<p class="text-secondary text-sm leading-relaxed">Rigorous legal and physical vetting of every listing to ensure your peace of mind and secure future.</p>
+</div>
+<div class="bg-surface-container-lowest p-10 rounded-xl shadow-sm border border-outline-variant/5 hover:shadow-xl transition-shadow group">
+<div class="w-14 h-14 rounded-full bg-primary-container/20 flex items-center justify-center mb-8 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white" data-icon="handshake">handshake</span>
+</div>
+<h3 class="font-headline text-xl mb-4">End-to-end support</h3>
+<p class="text-secondary text-sm leading-relaxed">From the first site visit to the final registration, our experts manage every detail of your journey.</p>
+</div>
+<div class="bg-surface-container-lowest p-10 rounded-xl shadow-sm border border-outline-variant/5 hover:shadow-xl transition-shadow group">
+<div class="w-14 h-14 rounded-full bg-primary-container/20 flex items-center justify-center mb-8 group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white" data-icon="trending_up">trending_up</span>
+</div>
+<h3 class="font-headline text-xl mb-4">Investment guidance</h3>
+<p class="text-secondary text-sm leading-relaxed">Strategic insights into Bangalore's market trends to maximize your property's appreciation value.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Properties Section -->
+<section class="py-20 lg:py-32 bg-surface-container-lowest">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <span class="text-primary font-bold tracking-[0.3em] uppercase text-xs mb-4 block">Curated Listings</span>
+            <h2 class="font-headline text-4xl md:text-5xl text-on-surface">Featured Properties</h2>
+            <p class="text-secondary text-base mt-5 max-w-2xl mx-auto">
+                Explore selected residential and commercial opportunities from Prayana Groups.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
+
+            <!-- Card 1: New Residential Layout – Nelamangala -->
+            <a href="https://wa.me/917892798584?text=Hello%20Prayana%20Groups%2C%20I%20am%20interested%20in%20the%20New%20Residential%20Layout%20in%20Nelamangala.%20Please%20share%20more%20details."
+               target="_blank" rel="noopener noreferrer"
+               class="flex flex-col group">
+                <div class="relative aspect-[4/5] overflow-hidden rounded-lg mb-6">
+                    <img
+                        alt="New residential layout in Nelamangala"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                        src="assets/images/nelamangala-layout.jpeg"
+                        loading="lazy"
+                    />
+                    <div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-4 py-1.5 text-[10px] font-bold tracking-widest uppercase rounded-full">
+                        Residential Plots
+                    </div>
+                </div>
+                <h3 class="font-headline text-2xl text-on-surface mb-2 group-hover:text-primary transition-colors">
+                    New Residential Layout – Nelamangala
+                </h3>
+                <p class="text-secondary text-sm mb-4">Nelamangala, Bengaluru Rural</p>
+                <p class="text-secondary text-sm leading-relaxed mb-5">
+                    NPA-approved layout across 15 Acres 24 Guntas, with 262 sites and five landscaped parks.
+                </p>
+                <div class="flex justify-between items-center border-t border-outline-variant/20 pt-4 mt-auto">
+                    <span class="text-lg font-bold font-body text-primary">₹4,999/sq.ft.</span>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-primary inline-flex items-center gap-1">
+                        Enquire <span class="material-symbols-outlined text-base">arrow_forward</span>
+                    </span>
+                </div>
+            </a>
+
+            <!-- Card 2: Golhalli Commercial Sites -->
+            <a href="https://wa.me/917892798584?text=Hello%20Prayana%20Groups%2C%20I%20am%20interested%20in%20Golhalli%20Commercial%20Sites.%20Please%20share%20more%20details."
+               target="_blank" rel="noopener noreferrer"
+               class="flex flex-col group md:mt-16">
+                <div class="relative aspect-[4/5] overflow-hidden rounded-lg mb-6">
+                    <img
+                        alt="Commercial sites at Golhalli"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                        src="assets/images/golhalli-commercial.jpeg"
+                        loading="lazy"
+                    />
+                    <div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-4 py-1.5 text-[10px] font-bold tracking-widest uppercase rounded-full">
+                        Commercial Sites
+                    </div>
+                </div>
+                <h3 class="font-headline text-2xl text-on-surface mb-2 group-hover:text-primary transition-colors">
+                    Golhalli Commercial Sites
+                </h3>
+                <p class="text-secondary text-sm mb-4">Golhalli, Bengaluru</p>
+                <p class="text-secondary text-sm leading-relaxed mb-5">
+                    DC-approved commercial sites with E-Khata availability, individual compound walls and convenient railway access.
+                </p>
+                <div class="flex justify-between items-center border-t border-outline-variant/20 pt-4 mt-auto">
+                    <span class="text-lg font-bold font-body text-primary">₹2,800/sq.ft.</span>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-primary inline-flex items-center gap-1">
+                        Enquire <span class="material-symbols-outlined text-base">arrow_forward</span>
+                    </span>
+                </div>
+            </a>
+
+            <!-- Card 3: NRUTHU NEO CITY -->
+            <a href="https://wa.me/917892798584?text=Hello%20Prayana%20Groups%2C%20I%20am%20interested%20in%20NRUTHU%20NEO%20CITY.%20Please%20share%20pricing%20and%20project%20details."
+               target="_blank" rel="noopener noreferrer"
+               class="flex flex-col group">
+                <div class="relative aspect-[4/5] overflow-hidden rounded-lg mb-6">
+                    <img
+                        alt="NRUTHU NEO CITY integrated township"
+                        class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                        src="assets/images/nruthu-neo-city.jpeg"
+                        loading="lazy"
+                    />
+                    <div class="absolute top-4 left-4 bg-white/90 backdrop-blur px-4 py-1.5 text-[10px] font-bold tracking-widest uppercase rounded-full">
+                        Residential Plots
+                    </div>
+                </div>
+                <h3 class="font-headline text-2xl text-on-surface mb-2 group-hover:text-primary transition-colors">
+                    NRUTHU NEO CITY
+                </h3>
+                <p class="text-secondary text-sm mb-4">Airport Growth Zone</p>
+                <p class="text-secondary text-sm leading-relaxed mb-5">
+                    24-acre integrated township with BMRDA approval, RERA registration and lifestyle amenities.
+                </p>
+                <div class="flex justify-between items-center border-t border-outline-variant/20 pt-4 mt-auto">
+                    <span class="text-lg font-bold font-body text-primary">Price on Enquiry</span>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-primary inline-flex items-center gap-1">
+                        Enquire <span class="material-symbols-outlined text-base">arrow_forward</span>
+                    </span>
+                </div>
+            </a>
+
+        </div>
+
+        <div class="text-center mt-16">
+            <a href="properties.html"
+               class="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-[#8B6B00] to-[#C5A12B] text-white px-9 py-4 rounded-full font-semibold shadow-lg hover:brightness-110 hover:scale-105 transition-all duration-300">
+                View All Properties
+                <span class="material-symbols-outlined text-xl">arrow_forward</span>
+            </a>
+        </div>
+    </div>
+</section>
+<!-- Founder Trust Section -->
+<section class="py-20 lg:py-32 bg-on-background text-white overflow-hidden">
+<div class="max-w-7xl mx-auto px-8">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div class="flex justify-center lg:justify-start">
+<div class="relative">
+<div class="absolute -top-10 -left-10 w-40 h-40 border-l border-t border-primary/40"></div>
+<img
+    alt="Hemanth Kumar B - Founder & COO"
+    class="relative z-10 w-full max-w-md mx-auto rounded-lg object-cover"
+    src="assets\images\hemanth-kumar.jpeg"
+/>
+</div>
+</div>
+<div>
+<span class="text-primary-container text-xs font-bold tracking-[0.4em] uppercase mb-8 block">Founder's Vision</span>
+<blockquote class="font-headline text-3xl lg:text-5xl leading-tight mb-12 italic">
+                        "We don’t just sell properties, <span class="text-primary-container">we build trust.</span> Every home we represent is a sanctuary we'd be proud to call our own."
+                    </blockquote>
+<div class="flex items-center gap-6">
+<div class="h-[2px] w-20 bg-primary"></div>
+<div>
+<p class="text-xl font-headline font-semibold">Hemanth Kumar B</p>
+<p class="text-zinc-400 text-sm tracking-widest uppercase">Founder &amp; COO, Prayana Realty &amp; Infra</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials Section -->
+<section class="py-20 lg:py-32 bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-8">
+<div class="flex flex-col items-center mb-20">
+<h2 class="font-headline text-4xl text-on-surface mb-4">Client Stories</h2>
+<div class="w-12 h-1 bg-primary"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<div class="bg-surface-container-lowest p-10 rounded-lg shadow-sm">
+<div class="flex text-primary mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-secondary italic mb-8">"Prayana Realty made our property hunt effortless. Their transparency during the legal verification of our plot in Devanahalli was exceptional."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-zinc-100 flex items-center justify-center">
+    <span class="material-symbols-outlined text-zinc-500 text-2xl">
+        person
+    </span>
+</div>
+<div>
+<p class="font-bold text-sm">Darshan Kumar Honnale</p>
+<p class="text-zinc-400 text-xs">Tech Consultant</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-10 rounded-lg shadow-sm mt-8">
+<div class="flex text-primary mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star_half</span>
+</div>
+<p class="text-secondary italic mb-8">"I found my dream penthouse through Prayana. The end-to-end support was seamless, especially since I was coordinating everything from London."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-zinc-100 flex items-center justify-center">
+    <span class="material-symbols-outlined text-zinc-500 text-2xl">
+        person
+    </span>
+</div>
+<div>
+<p class="font-bold text-sm">Monika</p>
+<p class="text-zinc-400 text-xs">NRI Investor</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-10 rounded-lg shadow-sm">
+<div class="flex text-primary mb-6">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-secondary italic mb-8">"Their investment guidance is spot on. The property suggested 2 years ago has already seen a 40% appreciation. Truly trusted partners."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-zinc-100 flex items-center justify-center">
+    <span class="material-symbols-outlined text-zinc-500 text-2xl">
+        person
+    </span>
+</div>
+<div>
+<p class="font-bold text-sm">Srinikethan</p>
+<p class="text-zinc-400 text-xs">Entrepreneur</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+<!-- Full Width CTA Banner -->
+<section class="w-full bg-[#171717] relative overflow-hidden py-20 lg:py-28">
+
+    <!-- Decorative Gold Glow -->
+    <div class="absolute top-0 right-0 w-96 h-96 bg-[#C5A12B]/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-80 h-80 bg-[#8B6B00]/10 rounded-full blur-3xl"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 text-center">
+
+        <span class="text-[#C5A12B] text-xs font-semibold uppercase tracking-[0.3em] mb-6 block">
+            Your Next Chapter Begins Here
+        </span>
+
+        <h2 class="font-headline text-3xl md:text-4xl lg:text-5xl text-white leading-tight mb-6">
+            Find Your Dream Property Today
+        </h2>
+
+        <p class="text-zinc-400 text-base lg:text-lg leading-relaxed mb-10 max-w-2xl mx-auto">
+            Let us help you find the right property with confidence.
+            From discovering opportunities to making your dream a reality,
+            Prayana Realty is with you at every step.
+        </p>
+
+        <a href="contact.html"
+           class="inline-flex items-center justify-center gap-3 bg-gradient-to-r from-[#8B6B00] to-[#C5A12B] text-white px-9 py-4 rounded-full font-semibold shadow-lg hover:brightness-110 hover:scale-105 transition-all duration-300">
+
+            Schedule a Consultation
+
+            <span class="material-symbols-outlined text-xl">
+                arrow_forward
+            </span>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Footer -->
+<footer class="bg-zinc-100 dark:bg-zinc-900 w-full pt-20 pb-10 tonal-shift spacing-20">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="md:col-span-1">
+<a href="index.html" class="inline-flex flex-col items-start gap-2">
+    <img
+        src="assets/images/prayana-groups-logo.png"
+        alt="Prayana Groups Logo"
+        class="h-20 w-auto object-contain"
+    >
+
+    <span class="font-headline text-xl tracking-wide text-zinc-900">
+        PRAYANA GROUPS
+    </span>
+</a>
+<p class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm leading-relaxed tracking-wide">
+                    Building trust through thoughtfully chosen properties, transparent guidance, and real estate solutions that turn aspirations into lasting value.
+                </p>
+</div>
+<div>
+<h4 class="text-[#735C00] dark:text-[#D4AF37] font-semibold mb-6 uppercase text-xs tracking-widest">Navigation</h4>
+<ul class="space-y-4">
+<li><a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="index.html">Home</a></li>
+<li><a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="properties.html">Properties</a></li>
+<li><a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="services.html">Services</a></li>
+<li><a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="about.html">About</a></li>
+<li><a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="contact.html">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-[#735C00] dark:text-[#D4AF37] font-semibold mb-6 uppercase text-xs tracking-widest">Connect</h4>
+<ul class="space-y-4">
+<li><a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="https://www.instagram.com/prayanagroups?bqrl=MXhza3hyNGsxNTZvaA==">Instagram</a></li>
+<li><a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="#">YouTube</a></li>
+<li><a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="https://www.facebook.com/people/Prayana-Realty/61585277934034/?ref=PROFILE_EDIT_xav_ig_profile_page_web#">Facebook</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-[#735C00] dark:text-[#D4AF37] font-semibold mb-6 uppercase text-xs tracking-widest">Contact</h4>
+<p class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm leading-loose">
+                    Tharabanahalli,<br/>
+                    Hessarghatta, Bangalore<br/>
+                    India - 562157
+                </p>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 mt-20 pt-10 border-t border-zinc-200 dark:border-zinc-800 flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm leading-relaxed tracking-wide">© 2026 Prayana Groups. All rights reserved.</p>
+<div class="flex gap-8">
+<a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="#">Privacy Policy</a>
+<a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="#">Terms of Service</a>
+<a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="#">Cookie Policy</a>
+<a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="#">Site Map</a>
+</div>
+</div>
+</footer>
+
+<!-- Floating WhatsApp Button -->
+<a
+    href="https://wa.me/917892798584?text=Hello%20Prayana%20Realty%2C%20I%27m%20interested%20in%20your%20properties.%20Please%20share%20more%20details."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with Prayana Realty on WhatsApp"
+    class="fixed bottom-8 right-8 z-[60] bg-[#25D366] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 hover:shadow-xl transition-all duration-300 group"
+>
+
+    <!-- WhatsApp Logo -->
+    <svg
+        viewBox="0 0 32 32"
+        class="w-9 h-9 fill-current"
+        aria-hidden="true"
+    >
+        <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.55 1.74 6.54L3 29l6.63-1.73A12.94 12.94 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3Zm0 23.7c-1.98 0-3.92-.53-5.62-1.54l-.4-.24-3.94 1.03 1.05-3.84-.26-.42A10.65 10.65 0 1 1 16 26.7Zm5.85-7.98c-.32-.16-1.9-.94-2.2-1.05-.3-.1-.52-.16-.74.16-.22.32-.84 1.05-1.03 1.27-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.6-1.6-.96-.85-1.61-1.9-1.8-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.22-.32.32-.54.11-.21.06-.4-.02-.56-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.4-.3.32-1.14 1.1-1.14 2.7s1.17 3.13 1.33 3.35c.16.22 2.3 3.51 5.58 4.92.78.34 1.39.55 1.86.7.78.25 1.5.22 2.07.13.63-.1 1.9-.78 2.17-1.54.27-.75.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37Z"/>
+    </svg>
+
+    <!-- Hover Label -->
+    <span class="absolute right-full mr-4 bg-white text-zinc-900 px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+        Chat with us
+    </span>
+
+</a>
+<script src="assets/js/script.js"></script>
+</body>
+</html>

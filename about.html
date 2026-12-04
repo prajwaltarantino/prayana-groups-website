@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About Us | PRAYANA GROUPS</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@300;400;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "on-surface-variant": "#4d4635",
+                "tertiary-container": "#97b0ff",
+                "tertiary-fixed": "#dbe1ff",
+                "on-background": "#1a1c1c",
+                "surface-container-low": "#f3f3f3",
+                "on-primary-fixed-variant": "#574500",
+                "primary-fixed": "#ffe088",
+                "tertiary-fixed-dim": "#b4c5ff",
+                "on-secondary-fixed": "#1c1b1b",
+                "on-tertiary-fixed-variant": "#27438a",
+                "secondary-container": "#e2dfde",
+                "error-container": "#ffdad6",
+                "on-tertiary": "#ffffff",
+                "primary-container": "#d4af37",
+                "primary": "#735c00",
+                "primary-fixed-dim": "#e9c349",
+                "on-error-container": "#93000a",
+                "surface-dim": "#dadada",
+                "on-tertiary-fixed": "#00174b",
+                "on-secondary": "#ffffff",
+                "inverse-surface": "#2f3131",
+                "on-surface": "#1a1c1c",
+                "surface-container-lowest": "#ffffff",
+                "surface-container": "#eeeeee",
+                "on-tertiary-container": "#254188",
+                "outline-variant": "#d0c5af",
+                "tertiary": "#415ba4",
+                "on-primary-fixed": "#241a00",
+                "on-primary-container": "#554300",
+                "background": "#f9f9f9",
+                "surface-container-high": "#e8e8e8",
+                "surface-tint": "#735c00",
+                "surface-container-highest": "#e2e2e2",
+                "surface-bright": "#f9f9f9",
+                "on-secondary-container": "#636262",
+                "secondary-fixed": "#e5e2e1",
+                "inverse-on-surface": "#f1f1f1",
+                "surface-variant": "#e2e2e2",
+                "on-primary": "#ffffff",
+                "surface": "#f9f9f9",
+                "inverse-primary": "#e9c349",
+                "outline": "#7f7663",
+                "secondary": "#5f5e5e",
+                "secondary-fixed-dim": "#c8c6c5",
+                "error": "#ba1a1a",
+                "on-secondary-fixed-variant": "#474746",
+                "on-error": "#ffffff"
+              },
+              fontFamily: {
+                "headline": ["Noto Serif"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #735C00 0%, #D4AF37 100%);
+        }
+        .editorial-shadow {
+            box-shadow: 0 40px 80px -20px rgba(26, 28, 28, 0.06);
+        }
+        body {
+            background-color: #f9f9f9;
+            color: #1a1c1c;
+        }
+    </style>
+</head>
+<body class="font-body selection:bg-primary/20">
+<!-- Top Navigation Bar -->
+
+<header class="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-xl shadow-sm">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between relative">
+
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center shrink-0">
+            <img
+                src="assets/images/prayana-groups-logo.png"
+                alt="Prayana Groups"
+                class="h-16 w-auto object-contain"
+            >
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-10">
+            <a href="index.html" class="text-gray-700 hover:text-[#8B6B00]">Home</a>
+            <a href="services.html" class="text-gray-700 hover:text-[#8B6B00]">Services</a>
+            <a href="properties.html" class="text-gray-700 hover:text-[#8B6B00]">Properties</a>
+            <a href="about.html" class="text-[#8B6B00] font-semibold" aria-current="page">About</a>
+            <a href="contact.html" class="text-gray-700 hover:text-[#8B6B00]">Contact</a>
+        </nav>
+
+        <!-- Desktop Enquire Button -->
+        <a href="contact.html"
+           class="hidden md:inline-flex bg-gradient-to-r from-[#8B6B00] to-[#C5A12B] text-white px-8 py-3 rounded-full font-semibold shadow-md">
+            Enquire Now
+        </a>
+
+        <!-- Mobile Hamburger Button -->
+        <button
+            id="mobileMenuButton"
+            class="md:hidden flex flex-col justify-center items-center gap-1.5 w-11 h-11 rounded-lg"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+            type="button"
+        >
+            <span class="block w-7 h-0.5 bg-[#8B6B00]"></span>
+            <span class="block w-7 h-0.5 bg-[#8B6B00]"></span>
+            <span class="block w-7 h-0.5 bg-[#8B6B00]"></span>
+        </button>
+
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu"
+         class="hidden md:hidden bg-white border-t border-gray-200 shadow-xl">
+
+        <nav class="flex flex-col px-6 py-5 gap-5">
+
+            <a href="index.html" class="text-gray-700">Home</a>
+            <a href="services.html" class="text-gray-700">Services</a>
+            <a href="properties.html" class="text-gray-700">Properties</a>
+            <a href="about.html" class="text-[#8B6B00] font-semibold" aria-current="page">About</a>
+            <a href="contact.html" class="text-gray-700">Contact</a>
+
+            <a href="contact.html"
+               class="bg-gradient-to-r from-[#8B6B00] to-[#C5A12B] text-white text-center px-6 py-3 rounded-full font-semibold shadow-md">
+                Enquire Now
+            </a>
+
+        </nav>
+    </div>
+</header>
+<!-- Hero Section: Editorial Luxury -->
+<section class="relative min-h-0 pt-32 pb-16 md:min-h-[921px] md:py-0 flex items-center">
+<div class="max-w-7xl mx-auto w-full px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center">
+<div class="lg:col-span-6 z-10">
+<span class="label-md uppercase tracking-[0.2em] text-primary mb-6 block font-medium">A JOURNEY BUILT ON TRUST</span>
+<h1 class="font-headline text-5xl md:text-7xl lg:text-8xl leading-[1.1] text-on-background -tracking-[0.03em] mb-8">
+                        One Vision.<br/><span class="italic text-primary">Multiple Journeys.</span>
+</h1>
+<p class="text-lg md:text-xl text-secondary max-w-md leading-relaxed ml-0 lg:ml-12 border-l-2 border-outline-variant pl-8 italic">
+                        Prayana Groups brings together real estate, construction and creative storytelling under one shared vision of building meaningful experiences and lasting value.
+                    </p>
+</div>
+<div class="lg:col-span-6 relative">
+<div class="aspect-[4/5] overflow-hidden rounded-lg editorial-shadow">
+<img alt="Contemporary Prayana Groups architectural vision" class="w-full h-full object-cover" data-alt="Cinematic shot of a modern luxury villa exterior" src="assets/images/prayana-groups-building.png"/>
+</div>
+<!-- Secondary Floating Image -->
+<div class="absolute -bottom-12 -left-24 hidden xl:block w-72 h-96 overflow-hidden rounded-lg editorial-shadow border-8 border-white">
+<img alt="A couple celebrating their wedding, captured by Prayana Stories" class="w-full h-full object-cover" data-alt="Elegant interior architectural detail of a high-end estate" src="assets/images/prayana-stories-wedding.png"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Our Story: Cinematic Imagery & Text Stagger -->
+<section class="py-20 md:py-32 bg-surface-container-low relative">
+<div class="max-w-7xl mx-auto px-5 md:px-8">
+<div class="flex flex-col md:flex-row gap-10 md:gap-20 items-start">
+<div class="w-full md:w-1/2 md:sticky md:top-32">
+<h2 class="font-headline text-4xl md:text-5xl text-on-background mb-8">The Story of Prayana Groups</h2>
+<div class="space-y-6 text-lg text-on-surface-variant leading-relaxed">
+<p>The word 'Prayana' represents a journey. Prayana Groups was shaped around that idea: every meaningful achievement begins with a vision, the right people and the commitment to see it through.</p>
+<p>Today, that journey brings together three complementary verticals: Prayana Realty, Prayana Stories and Prayana Infra. Each has its own craft and purpose, united by a shared commitment to trust, thoughtful execution and lasting value.</p>
+</div>
+</div>
+<div class="w-full md:w-1/2 space-y-12 md:space-y-20 pt-0 md:pt-20">
+<div class="aspect-[4/3] md:aspect-video rounded-lg overflow-hidden editorial-shadow md:translate-x-12">
+<img alt="Modern architecture representing Prayana Groups" class="w-full h-full object-cover" data-alt="Stunning low angle shot of a glass corporate building" src="assets/images/prayana-groups-building.png"/>
+</div>
+<div class="aspect-[4/3] md:aspect-square w-full sm:w-3/4 rounded-lg overflow-hidden editorial-shadow mx-auto">
+<img alt="Wedding storytelling by Prayana Stories" class="w-full h-full object-cover" data-alt="Lush green landscape surrounding a contemporary luxury home" src="assets/images/prayana-stories-wedding.png"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Mission & Values: Grid of Pillars -->
+<section class="py-32 bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto px-8">
+<div class="text-center mb-24">
+<span class="label-md uppercase tracking-[0.2em] text-primary mb-4 block">Our Core Pillars</span>
+<h2 class="font-headline text-4xl md:text-6xl text-on-background">Defined by Integrity</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-0">
+<div class="p-16 border-r border-outline-variant/20 hover:bg-surface-container-low transition-colors duration-500">
+<span class="material-symbols-outlined text-4xl text-primary mb-8" data-icon="verified">verified</span>
+<h3 class="font-headline text-2xl mb-4">Trust</h3>
+<p class="text-secondary leading-relaxed">The foundation of every legacy. We ensure every title, every contract, and every handshake is backed by unwavering reliability.</p>
+</div>
+<div class="p-16 border-r border-outline-variant/20 hover:bg-surface-container-low transition-colors duration-500">
+<span class="material-symbols-outlined text-4xl text-primary mb-8" data-icon="visibility">visibility</span>
+<h3 class="font-headline text-2xl mb-4">Transparency</h3>
+<p class="text-secondary leading-relaxed">No hidden clauses, no opaque deals. We believe luxury is built on a clear view of the future and the present.</p>
+</div>
+<div class="p-16 hover:bg-surface-container-low transition-colors duration-500">
+<span class="material-symbols-outlined text-4xl text-primary mb-8" data-icon="auto_awesome">auto_awesome</span>
+<h3 class="font-headline text-2xl mb-4">Simplicity</h3>
+<p class="text-secondary leading-relaxed">Sophistication is the ultimate simplicity. We strip away the noise to bring you closer to your dream estate effortlessly.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Vision: Focus on Bangalore -->
+<section class="relative py-32 overflow-hidden bg-on-background text-white">
+<div class="absolute inset-0 opacity-10">
+<div class="w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary-container via-transparent to-transparent"></div>
+</div>
+<div class="max-w-7xl mx-auto px-8 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div>
+<span class="label-md uppercase tracking-[0.2em] text-primary-container mb-6 block">Our Vision</span>
+<h2 class="font-headline text-4xl md:text-6xl mb-8 leading-tight">To build a group of trusted businesses that create lasting value.</h2>
+<p class="text-xl text-zinc-400 font-light leading-relaxed mb-12">
+                            Our vision is to grow businesses that make a meaningful difference—through responsible real estate, dependable construction and creative storytelling. Different journeys, guided by one shared standard of trust and quality.
+                        </p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-[1px] bg-primary-container"></div>
+<span class="text-primary-container font-serif italic text-xl">One Group. Many Possibilities.</span>
+</div>
+</div>
+<div class="relative">
+<div class="aspect-square rounded-full border border-primary/30 p-8">
+<div class="w-full h-full rounded-full overflow-hidden grayscale hover:grayscale-0 transition-all duration-700">
+<img alt="Bangalore city view" class="w-full h-full object-cover" data-alt="Lush green Bangalore city aerial view" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGlrkdyyMzdRlwoQCKjtLVzfo99OnVYp0nb8qMwqqGT9-pPSqZ-7Vj4SplIMc1pBUi6fCHACyCgTh-eIM8XR1pqjIQhvJC4Cne4w6qVtbPR0CYNxOT3pdCof56rrI0ZpF-adOa3WODNgwsVbtr-ov7kxNTEEggZuP2_V_kqBostTyK5NLu2eBJIlnnDYH0vyv1w7FDsQDt8uwyFM5_Tsf3lI7e4WNBbUfBHlTf5IvkigFa458d3IwKJRQ0LD8fsfnMLegShoQBp8gz"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-zinc-100 dark:bg-zinc-900 w-full pt-20 pb-10 tonal-shift spacing-20">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="md:col-span-1">
+<a href="index.html" class="inline-flex flex-col items-start gap-2">
+    <img
+        src="assets/images/prayana-groups-logo.png"
+        alt="Prayana Groups Logo"
+        class="h-20 w-auto object-contain"
+    >
+
+    <span class="font-headline text-xl tracking-wide text-zinc-900">
+        PRAYANA GROUPS
+    </span>
+</a>
+<p class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm leading-relaxed tracking-wide">
+                    Bringing real estate, construction and creative storytelling together through trust, thoughtful execution and lasting value.
+                </p>
+</div>
+<div>
+<h4 class="text-[#735C00] dark:text-[#D4AF37] font-semibold mb-6 uppercase text-xs tracking-widest">Navigation</h4>
+<ul class="space-y-4">
+<li><a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="index.html">Home</a></li>
+<li><a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="properties.html">Properties</a></li>
+<li><a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="services.html">Services</a></li>
+<li><a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="about.html">About</a></li>
+<li><a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="contact.html">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-[#735C00] dark:text-[#D4AF37] font-semibold mb-6 uppercase text-xs tracking-widest">Connect</h4>
+<ul class="space-y-4">
+<li><a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="https://www.instagram.com/prayanagroups?bqrl=MXhza3hyNGsxNTZvaA==">Instagram</a></li>
+<li><a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="#">YouTube</a></li>
+<li><a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="https://www.facebook.com/people/Prayana-Realty/61585277934034/?ref=PROFILE_EDIT_xav_ig_profile_page_web#">Facebook</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-[#735C00] dark:text-[#D4AF37] font-semibold mb-6 uppercase text-xs tracking-widest">Contact</h4>
+<p class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm leading-loose">
+                    Tharabanahalli,<br/>
+                    Hessarghatta, Bangalore<br/>
+                    India - 562157
+                </p>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 mt-20 pt-10 border-t border-zinc-200 dark:border-zinc-800 flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm leading-relaxed tracking-wide">© 2026 Prayana Groups. All rights reserved.</p>
+<div class="flex gap-8">
+<a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="#">Privacy Policy</a>
+<a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="#">Terms of Service</a>
+<a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="#">Cookie Policy</a>
+<a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="#">Site Map</a>
+</div>
+</div>
+</footer>
+
+<!-- Floating WhatsApp Button -->
+<a
+    href="https://wa.me/917892798584?text=Hello%20Prayana%20Groups%2C%20I%27d%20like%20to%20know%20more%20about%20your%20businesses."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with Prayana Groups on WhatsApp"
+    class="fixed bottom-8 right-8 z-[60] bg-[#25D366] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 hover:shadow-xl transition-all duration-300 group"
+>
+
+    <!-- WhatsApp Logo -->
+    <svg
+        viewBox="0 0 32 32"
+        class="w-9 h-9 fill-current"
+        aria-hidden="true"
+    >
+        <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.55 1.74 6.54L3 29l6.63-1.73A12.94 12.94 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3Zm0 23.7c-1.98 0-3.92-.53-5.62-1.54l-.4-.24-3.94 1.03 1.05-3.84-.26-.42A10.65 10.65 0 1 1 16 26.7Zm5.85-7.98c-.32-.16-1.9-.94-2.2-1.05-.3-.1-.52-.16-.74.16-.22.32-.84 1.05-1.03 1.27-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.6-1.6-.96-.85-1.61-1.9-1.8-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.22-.32.32-.54.11-.21.06-.4-.02-.56-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.4-.3.32-1.14 1.1-1.14 2.7s1.17 3.13 1.33 3.35c.16.22 2.3 3.51 5.58 4.92.78.34 1.39.55 1.86.7.78.25 1.5.22 2.07.13.63-.1 1.9-.78 2.17-1.54.27-.75.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37Z"/>
+    </svg>
+
+    <!-- Hover Label -->
+    <span class="absolute right-full mr-4 bg-white text-zinc-900 px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+        Chat with us
+    </span>
+
+</a>
+<script src="assets/js/script.js"></script>
+</body></html>

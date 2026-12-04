@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@300;400;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="assets/css/style.css">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-surface-variant": "#4d4635",
+              "tertiary-container": "#97b0ff",
+              "tertiary-fixed": "#dbe1ff",
+              "on-background": "#1a1c1c",
+              "surface-container-low": "#f3f3f3",
+              "on-primary-fixed-variant": "#574500",
+              "primary-fixed": "#ffe088",
+              "tertiary-fixed-dim": "#b4c5ff",
+              "on-secondary-fixed": "#1c1b1b",
+              "on-tertiary-fixed-variant": "#27438a",
+              "secondary-container": "#e2dfde",
+              "error-container": "#ffdad6",
+              "on-tertiary": "#ffffff",
+              "primary-container": "#d4af37",
+              "primary": "#735c00",
+              "primary-fixed-dim": "#e9c349",
+              "on-error-container": "#93000a",
+              "surface-dim": "#dadada",
+              "on-tertiary-fixed": "#00174b",
+              "on-secondary": "#ffffff",
+              "inverse-surface": "#2f3131",
+              "on-surface": "#1a1c1c",
+              "surface-container-lowest": "#ffffff",
+              "surface-container": "#eeeeee",
+              "on-tertiary-container": "#254188",
+              "outline-variant": "#d0c5af",
+              "tertiary": "#415ba4",
+              "on-primary-fixed": "#241a00",
+              "on-primary-container": "#554300",
+              "background": "#f9f9f9",
+              "surface-container-high": "#e8e8e8",
+              "surface-tint": "#735c00",
+              "surface-container-highest": "#e2e2e2",
+              "surface-bright": "#f9f9f9",
+              "on-secondary-container": "#636262",
+              "secondary-fixed": "#e5e2e1",
+              "inverse-on-surface": "#f1f1f1",
+              "surface-variant": "#e2e2e2",
+              "on-primary": "#ffffff",
+              "surface": "#f9f9f9",
+              "inverse-primary": "#e9c349",
+              "outline": "#7f7663",
+              "secondary": "#5f5e5e",
+              "secondary-fixed-dim": "#c8c6c5",
+              "error": "#ba1a1a",
+              "on-secondary-fixed-variant": "#474746",
+              "on-error": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top Navigation Bar -->
+
+<header class="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-xl shadow-sm">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between relative">
+
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center shrink-0">
+            <img
+                src="assets/images/prayana-groups-logo.png"
+                alt="Prayana Groups"
+                class="h-16 w-auto object-contain"
+            >
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-10">
+            <a href="index.html" class="text-gray-700 hover:text-[#8B6B00]">Home</a>
+            <a href="services.html" class="text-gray-700 hover:text-[#8B6B00]">Services</a>
+            <a href="properties.html" class="text-[#8B6B00] font-semibold" aria-current="page">Properties</a>
+            <a href="about.html" class="text-gray-700 hover:text-[#8B6B00]">About</a>
+            <a href="contact.html" class="text-gray-700 hover:text-[#8B6B00]">Contact</a>
+        </nav>
+
+        <!-- Desktop Enquire Button -->
+        <a href="contact.html"
+           class="hidden md:inline-flex bg-gradient-to-r from-[#8B6B00] to-[#C5A12B] text-white px-8 py-3 rounded-full font-semibold shadow-md">
+            Enquire Now
+        </a>
+
+        <!-- Mobile Hamburger Button -->
+        <button
+            id="mobileMenuButton"
+            class="md:hidden flex flex-col justify-center items-center gap-1.5 w-11 h-11 rounded-lg"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+            type="button"
+        >
+            <span class="block w-7 h-0.5 bg-[#8B6B00]"></span>
+            <span class="block w-7 h-0.5 bg-[#8B6B00]"></span>
+            <span class="block w-7 h-0.5 bg-[#8B6B00]"></span>
+        </button>
+
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu"
+         class="hidden md:hidden bg-white border-t border-gray-200 shadow-xl">
+
+        <nav class="flex flex-col px-6 py-5 gap-5">
+
+            <a href="index.html" class="text-gray-700">Home</a>
+            <a href="services.html" class="text-gray-700">Services</a>
+            <a href="properties.html" class="text-[#8B6B00] font-semibold" aria-current="page">Properties</a>
+            <a href="about.html" class="text-gray-700">About</a>
+            <a href="contact.html" class="text-gray-700">Contact</a>
+
+            <a href="contact.html"
+               class="bg-gradient-to-r from-[#8B6B00] to-[#C5A12B] text-white text-center px-6 py-3 rounded-full font-semibold shadow-md">
+                Enquire Now
+            </a>
+
+        </nav>
+    </div>
+</header>
+<!-- Hero Section -->
+<header class="relative min-h-[380px] md:h-[512px] md:min-h-0 pt-24 pb-12 md:py-0 flex items-center overflow-hidden bg-surface-container-low">
+
+    <div class="max-w-7xl mx-auto px-6 md:px-8 w-full z-10">
+        <div class="max-w-3xl">
+            <span class="label-md uppercase tracking-[0.2em] text-primary font-semibold mb-4 block">
+                Curated Collections
+            </span>
+
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-headline font-light tracking-tight text-on-background leading-tight">
+                Discover Premium <br/>
+                <span class="italic font-serif">Properties in Bangalore</span>
+            </h1>
+        </div>
+    </div>
+<div class="absolute right-0 top-0 w-1/2 h-full hidden lg:block">
+<img class="w-full h-full object-cover grayscale-[20%] opacity-40" data-alt="Modern luxury villa with architectural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC65aB9Z7lfaHdDBwAfz0ZeyqcGjfjV079K86zW2V8HpkL0lC0xi2GrRZjai0EctXmL3o5NI4vY82cjf6lvMmZlnyMTYgTbfiMElxmaCeh4csbywRdOQ6_9sGW4n8t7GJNnDo5Mwy3LKrc9iZ6aj5T6HL-nn79upystQWSG3urD_rs7MPJSm0JFyUifBrORtPOhw2M27IPtpaLThdi56XMAL-k2GyUn6KWX70hYLcJBoMuHHloPOilc9gqF7pLFmlhIdII3eUaaLecJ"/>
+</div>
+</header>
+<!-- Properties Grid -->
+<section class="max-w-7xl mx-auto px-8 py-24" id="propertyListings">
+<div class="flex flex-col md:flex-row md:justify-between md:items-baseline gap-5 mb-16">
+    <div>
+        <h2 class="text-3xl font-headline text-on-background">Featured Listings <span class="text-primary-container ml-2 font-light">/ <span id="propertyCount">4</span> Properties</span></h2>
+        <p class="text-secondary text-sm mt-3">Explore our currently available residential and commercial projects.</p>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-x-10" id="propertyGrid">
+
+    <!-- Project 1: Nelamangala -->
+    <article class="property-card group" data-location="nelamangala" data-type="residential" data-price="per-sqft">
+        <a href="https://wa.me/917892798584?text=Hello%20Prayana%20Groups%2C%20I%20am%20interested%20in%20the%20New%20Residential%20Layout%20in%20Nelamangala.%20Please%20share%20more%20details." target="_blank" rel="noopener noreferrer" class="block">
+            <div class="relative overflow-hidden rounded-xl mb-6 aspect-[4/5]">
+                <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/images/nelamangala-layout.jpeg" alt="New residential layout in Nelamangala">
+                <div class="absolute top-4 left-4"><span class="bg-white/90 backdrop-blur-md text-primary text-[0.65rem] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full">Residential Plots</span></div>
+                <div class="absolute top-4 right-4"><span class="bg-[#735C00] text-white text-[0.65rem] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full">Available</span></div>
+            </div>
+            <div class="space-y-3">
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
+                    <h3 class="text-xl font-headline text-on-background group-hover:text-primary transition-colors">New Residential Layout – Nelamangala</h3>
+                    <p class="text-lg font-medium text-primary whitespace-nowrap">₹4,999<span class="text-xs">/sq.ft.</span></p>
+                </div>
+                <div class="flex items-center text-secondary text-sm gap-2"><span class="material-symbols-outlined text-sm">location_on</span><span>Nelamangala, Bengaluru Rural</span></div>
+                <p class="text-sm text-secondary leading-relaxed">NPA-approved layout spread across 15 Acres 24 Guntas, with 262 sites and five landscaped parks.</p>
+                <div class="flex flex-wrap gap-x-5 gap-y-2 pt-4 border-t border-outline-variant/10 text-xs uppercase tracking-tighter font-semibold text-secondary">
+                    <span>30×40 · 30×50 · 40×60</span><span>Bank Loan Facility</span><span>2 CA Sites</span>
+                </div>
+                <p class="text-sm font-semibold text-primary pt-1">30×40 sites starting at ₹59.99 Lakhs</p>
+                <span class="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-primary pt-2">Enquire on WhatsApp <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
+            </div>
+        </a>
+    </article>
+
+    <!-- Project 2: Triveni Gardenia -->
+    <article class="property-card group" data-location="nijagal" data-type="residential" data-price="per-sqft">
+        <a href="https://wa.me/917892798584?text=Hello%20Prayana%20Groups%2C%20I%20am%20interested%20in%20Triveni%20Gardenia.%20Please%20share%20more%20details." target="_blank" rel="noopener noreferrer" class="block">
+            <div class="relative overflow-hidden rounded-xl mb-6 aspect-[4/5]">
+                <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/images/triveni-gardenia.jpeg" alt="Triveni Gardenia residential layout in Nijagal">
+                <div class="absolute top-4 left-4"><span class="bg-white/90 backdrop-blur-md text-primary text-[0.65rem] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full">Residential Plots</span></div>
+                <div class="absolute top-4 right-4"><span class="bg-[#735C00] text-white text-[0.65rem] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full">Available</span></div>
+            </div>
+            <div class="space-y-3">
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
+                    <h3 class="text-xl font-headline text-on-background group-hover:text-primary transition-colors">Triveni Gardenia</h3>
+                    <p class="text-lg font-medium text-primary whitespace-nowrap">₹4,399<span class="text-xs">/sq.ft.</span></p>
+                </div>
+                <div class="flex items-center text-secondary text-sm gap-2"><span class="material-symbols-outlined text-sm">location_on</span><span>Nijagal, Near Dabaspet, Nelamangala Taluk</span></div>
+                <p class="text-sm text-secondary leading-relaxed">BMRDA-approved, fully developed gated layout with individual E-Khata and bank loan facility.</p>
+                <div class="flex flex-wrap gap-x-5 gap-y-2 pt-4 border-t border-outline-variant/10 text-xs uppercase tracking-tighter font-semibold text-secondary">
+                    <span>30 & 40 ft Roads</span><span>Children’s Play Area</span><span>Water & Drainage</span>
+                </div>
+                <p class="text-sm text-secondary">Near Bangalore–Pune Expressway and opposite Nijagal trekking spot.</p>
+                <span class="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-primary pt-2">Enquire on WhatsApp <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
+            </div>
+        </a>
+    </article>
+
+    <!-- Project 3: Golhalli Commercial Sites -->
+    <article class="property-card group" data-location="golhalli" data-type="commercial" data-price="under60">
+        <a href="https://wa.me/917892798584?text=Hello%20Prayana%20Groups%2C%20I%20am%20interested%20in%20Golhalli%20Commercial%20Sites.%20Please%20share%20more%20details." target="_blank" rel="noopener noreferrer" class="block">
+            <div class="relative overflow-hidden rounded-xl mb-6 aspect-[4/5]">
+                <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/images/golhalli-commercial.jpeg" alt="Commercial sites at Golhalli">
+                <div class="absolute top-4 left-4"><span class="bg-white/90 backdrop-blur-md text-primary text-[0.65rem] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full">Commercial Sites</span></div>
+                <div class="absolute top-4 right-4"><span class="bg-[#735C00] text-white text-[0.65rem] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full">Available</span></div>
+            </div>
+            <div class="space-y-3">
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
+                    <h3 class="text-xl font-headline text-on-background group-hover:text-primary transition-colors">Golhalli Commercial Sites</h3>
+                    <p class="text-lg font-medium text-primary whitespace-nowrap">₹2,800<span class="text-xs">/sq.ft.</span></p>
+                </div>
+                <div class="flex items-center text-secondary text-sm gap-2"><span class="material-symbols-outlined text-sm">location_on</span><span>Golhalli, Bengaluru</span></div>
+                <p class="text-sm text-secondary leading-relaxed">DC-approved commercial sites with E-Khata availability and individual compound walls.</p>
+                <div class="flex flex-wrap gap-x-5 gap-y-2 pt-4 border-t border-outline-variant/10 text-xs uppercase tracking-tighter font-semibold text-secondary">
+                    <span>6,400 sq.ft. Total Area</span><span>DC Approved</span><span>E-Khata</span>
+                </div>
+                <p class="text-sm text-secondary">Approximately 300 m from Golhalli Railway Station and 100 m from the main road.</p>
+                <span class="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-primary pt-2">Enquire on WhatsApp <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
+            </div>
+        </a>
+    </article>
+
+    <!-- Project 4: NRUTHU NEO CITY -->
+    <article class="property-card group" data-location="airport" data-type="residential" data-price="enquiry">
+        <a href="https://wa.me/917892798584?text=Hello%20Prayana%20Groups%2C%20I%20am%20interested%20in%20NRUTHU%20NEO%20CITY.%20Please%20share%20pricing%20and%20project%20details." target="_blank" rel="noopener noreferrer" class="block">
+            <div class="relative overflow-hidden rounded-xl mb-6 aspect-[4/5]">
+                <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="assets/images/nruthu-neo-city.jpeg" alt="NRUTHU NEO CITY integrated township">
+                <div class="absolute top-4 left-4"><span class="bg-white/90 backdrop-blur-md text-primary text-[0.65rem] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full">Residential Plots</span></div>
+                <div class="absolute top-4 right-4"><span class="bg-[#735C00] text-white text-[0.65rem] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full">Available</span></div>
+            </div>
+            <div class="space-y-3">
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
+                    <h3 class="text-xl font-headline text-on-background group-hover:text-primary transition-colors">NRUTHU NEO CITY</h3>
+                    <p class="text-lg font-medium text-primary whitespace-nowrap">Price on Enquiry</p>
+                </div>
+                <div class="flex items-center text-secondary text-sm gap-2"><span class="material-symbols-outlined text-sm">location_on</span><span>Airport Growth Zone</span></div>
+                <p class="text-sm text-secondary leading-relaxed">24-acre integrated township, BMRDA-approved and RERA-registered gated community.</p>
+                <div class="flex flex-wrap gap-x-5 gap-y-2 pt-4 border-t border-outline-variant/10 text-xs uppercase tracking-tighter font-semibold text-secondary">
+                    <span>30×40 · 30×50 · 40×30</span><span>24/7 Security</span><span>Bank Loan Available</span>
+                </div>
+                <p class="text-sm text-secondary">Amenities include swimming pool, outdoor gym, amphitheatre, courts, skating rink and landscaped gardens.</p>
+                <span class="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-primary pt-2">Enquire on WhatsApp <span class="material-symbols-outlined text-sm">arrow_forward</span></span>
+            </div>
+        </a>
+    </article>
+
+</div>
+<p id="noPropertiesMessage" class="hidden text-center text-secondary py-16">No properties match these filters. Please try another selection.</p>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const locationFilter = document.getElementById('locationFilter');
+    const typeFilter = document.getElementById('typeFilter');
+    const priceFilter = document.getElementById('priceFilter');
+    const filterButton = document.getElementById('filterButton');
+    const cards = Array.from(document.querySelectorAll('.property-card'));
+    const count = document.getElementById('propertyCount');
+    const noResults = document.getElementById('noPropertiesMessage');
+
+    function applyFilters() {
+        const location = locationFilter.value;
+        const type = typeFilter.value;
+        const price = priceFilter.value;
+        let visible = 0;
+
+        cards.forEach(card => {
+            const matches = (location === 'all' || card.dataset.location === location) &&
+                (type === 'all' || card.dataset.type === type) &&
+                (price === 'all' || card.dataset.price === price);
+            card.classList.toggle('hidden', !matches);
+            if (matches) visible++;
+        });
+
+        count.textContent = visible;
+        noResults.classList.toggle('hidden', visible !== 0);
+    }
+
+    filterButton.addEventListener('click', applyFilters);
+    [locationFilter, typeFilter, priceFilter].forEach(select => {
+        select.addEventListener('change', applyFilters);
+    });
+});
+</script>
+<!-- CTA Section -->
+<section class="bg-zinc-900 py-32 text-zinc-50 overflow-hidden relative">
+<div class="absolute inset-0 opacity-10">
+<img class="w-full h-full object-cover" data-alt="Abstract architectural lines in dark grey" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLqgWTEHe3cAjOR2P0BVeJZmyrdOtDUWHdbTD7_sXp633ZzSm-E2rTxQ0BmS7HRYX-jGIvAXZnbhcj4yfy4ktjZwocyCFZGAHqofWk2UNi_7s8Fv7yFuUntAv6wduutNPVHAToEof_TExtlL8MOqqySBKpTV9rfDj6LuDf2nuCJ_HKbbm-lSlpG9s190J3NBwximccykP6wa31UQzYqGm089mKcUTnEjbMjQgL1RqyVhe02nfP1j73a47MrZASMmlMLZ4Smp3_kglm"/>
+</div>
+<div class="max-w-7xl mx-auto px-8 relative z-10 text-center">
+<h2 class="text-4xl md:text-6xl font-headline font-light mb-8 max-w-3xl mx-auto leading-tight">Can't find your ideal home? Let our curators help.</h2>
+<p class="text-zinc-400 text-lg mb-12 max-w-xl mx-auto">Access our off-market listings and get personalized property consultations from Bangalore's leading real estate experts.</p>
+<div class="flex flex-col md:flex-row gap-6 justify-center">
+<a href="https://wa.me/917892798584?text=Hello%20Prayana%20Groups%2C%20I%20would%20like%20to%20schedule%20a%20property%20consultation." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-gradient-to-r from-[#8B6B00] to-[#C5A12B] text-white px-12 py-4 rounded-full font-bold tracking-widest uppercase text-sm shadow-lg hover:shadow-xl hover:brightness-105 transition-all">Schedule Consultation</a>
+<a href="contact.html" class="border border-zinc-700 px-12 py-4 rounded-full font-bold tracking-widest uppercase text-sm hover:bg-zinc-800 transition-colors inline-flex items-center justify-center">Contact Us</a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-zinc-100 dark:bg-zinc-900 w-full pt-20 pb-10 tonal-shift spacing-20">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+<div class="md:col-span-1">
+<a href="index.html" class="inline-flex flex-col items-start gap-2">
+    <img
+        src="assets/images/prayana-groups-logo.png"
+        alt="Prayana Groups Logo"
+        class="h-20 w-auto object-contain"
+    >
+
+    <span class="font-headline text-xl tracking-wide text-zinc-900">
+        PRAYANA GROUPS
+    </span>
+</a>
+<p class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm leading-relaxed tracking-wide">
+                    Building trust through thoughtfully chosen properties, transparent guidance, and real estate solutions that turn aspirations into lasting value.
+                </p>
+</div>
+<div>
+<h4 class="text-[#735C00] dark:text-[#D4AF37] font-semibold mb-6 uppercase text-xs tracking-widest">Navigation</h4>
+<ul class="space-y-4">
+<li><a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="index.html">Home</a></li>
+<li><a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="properties.html">Properties</a></li>
+<li><a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="services.html">Services</a></li>
+<li><a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="about.html">About</a></li>
+<li><a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="contact.html">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-[#735C00] dark:text-[#D4AF37] font-semibold mb-6 uppercase text-xs tracking-widest">Connect</h4>
+<ul class="space-y-4">
+<li><a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="https://www.instagram.com/prayanagroups?bqrl=MXhza3hyNGsxNTZvaA==">Instagram</a></li>
+<li><a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="#">YouTube</a></li>
+<li><a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="https://www.facebook.com/people/Prayana-Realty/61585277934034/?ref=PROFILE_EDIT_xav_ig_profile_page_web#">Facebook</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-[#735C00] dark:text-[#D4AF37] font-semibold mb-6 uppercase text-xs tracking-widest">Contact</h4>
+<p class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm leading-loose">
+                    Tharabanahalli,<br/>
+                    Hessarghatta, Bangalore<br/>
+                    India - 562157
+                </p>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 mt-20 pt-10 border-t border-zinc-200 dark:border-zinc-800 flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm leading-relaxed tracking-wide">© 2026 Prayana Groups. All rights reserved.</p>
+<div class="flex gap-8">
+<a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="#">Privacy Policy</a>
+<a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="#">Terms of Service</a>
+<a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="#">Cookie Policy</a>
+<a class="text-zinc-500 dark:text-zinc-400 font-['Inter'] text-sm hover:text-[#735C00] dark:hover:text-[#D4AF37] transition-colors" href="#">Site Map</a>
+</div>
+</div>
+</footer>
+
+<!-- Floating WhatsApp Button -->
+<a
+    href="https://wa.me/917892798584?text=Hello%20Prayana%20Realty%2C%20I%27m%20interested%20in%20your%20properties.%20Please%20share%20more%20details."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with Prayana Realty on WhatsApp"
+    class="fixed bottom-8 right-8 z-[60] bg-[#25D366] text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 hover:shadow-xl transition-all duration-300 group"
+>
+
+    <!-- WhatsApp Logo -->
+    <svg
+        viewBox="0 0 32 32"
+        class="w-9 h-9 fill-current"
+        aria-hidden="true"
+    >
+        <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.55 1.74 6.54L3 29l6.63-1.73A12.94 12.94 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3Zm0 23.7c-1.98 0-3.92-.53-5.62-1.54l-.4-.24-3.94 1.03 1.05-3.84-.26-.42A10.65 10.65 0 1 1 16 26.7Zm5.85-7.98c-.32-.16-1.9-.94-2.2-1.05-.3-.1-.52-.16-.74.16-.22.32-.84 1.05-1.03 1.27-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.6-1.6-.96-.85-1.61-1.9-1.8-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.22-.32.32-.54.11-.21.06-.4-.02-.56-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.4-.3.32-1.14 1.1-1.14 2.7s1.17 3.13 1.33 3.35c.16.22 2.3 3.51 5.58 4.92.78.34 1.39.55 1.86.7.78.25 1.5.22 2.07.13.63-.1 1.9-.78 2.17-1.54.27-.75.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37Z"/>
+    </svg>
+
+    <!-- Hover Label -->
+    <span class="absolute right-full mr-4 bg-white text-zinc-900 px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+        Chat with us
+    </span>
+
+</a>
+<script src="assets/js/script.js"></script>
+</body></html>
